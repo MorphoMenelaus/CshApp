@@ -4,7 +4,7 @@
 			<li>Vue 3</li>
 			<li>Pinia / Vuex</li>
 			<li>NodeJS / ExpressJS</li>
-			<li>JavaScript</li>
+			<li>JavaScript / TypeScript</li>
 			<li>HTML5</li>
 			<li>CSS3</li>
 			<li>REST API</li>

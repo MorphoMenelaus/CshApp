@@ -336,7 +336,7 @@ p {
 	.personal-icon::after,
 	.email-icon::after {
 		content: "";
-		top: 0.25em;
+		top: 0.3em;
 		right: 0.5em;
 		width: 1.25em;
 		height: 1.25em;
