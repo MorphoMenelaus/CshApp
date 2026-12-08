@@ -34,6 +34,7 @@
 						<li>Express.js</li>
 						<li>RESTful APIs</li>
 						<li>Relational Databases (SQL)</li>
+						<li>MySQL</li>
 					</ul>
 				</div>
 			</div>
@@ -41,6 +42,7 @@
 				<div class="card">
 					<h4>UI &amp; Styling</h4>
 					<ul>
+						<li>CSS3</li>
 						<li>Tailwind CSS</li>
 						<li>Responsive Web Design</li>
 						<li>Clean &amp; Readable UI Design</li>
