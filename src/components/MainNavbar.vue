@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted, watch, inject } from "vue";
+import { ref, onMounted, onUnmounted, watch, inject } from "vue";
 import { sendAnalyticsEvent } from "@/dependencies/csh-libs.js";
 import { permissionsModel } from "@/dependencies/models.js";
 
@@ -9,6 +9,8 @@ const props = defineProps({
 	mobileDropdownClose: Boolean,
 });
 
+const hamburger = ref(null);
+const mobileNav = ref(null);
 const mobileDropdownEvent = inject("mobileDropdownEvent");
 const contactEmail = inject("contactEmail");
 const personalRestricted = inject("personalRestricted");
@@ -28,6 +30,18 @@ const closeDialogs = (link_name = "unkown") => {
 
 const showHideNav = () => {
 	mobileMenuShow.value = mobileMenuShow.value ? false : true;
+};
+
+const closeMobileMenu = () => {
+	mobileMenuShow.value = false;
+};
+
+const handleDocumentPointerDown = (event) => {
+	const target = event.target;
+	if (!(target instanceof Node)) return;
+	if (hamburger.value?.contains(target) || mobileNav.value?.contains(target)) return;
+
+	closeMobileMenu();
 };
 
 const handleTouchStart = (event) => {
@@ -83,14 +97,19 @@ watch(
 );
 
 onMounted(() => {
+	document.addEventListener("pointerdown", handleDocumentPointerDown);
 	permissions.value = props?.appState?.permissions || permissionsModel;
+});
+
+onUnmounted(() => {
+	document.removeEventListener("pointerdown", handleDocumentPointerDown);
 });
 </script>
 
 <template>
 	<div id="nav-container" :class="isMobile ? 'mobile' : ''">
 		<div v-if="isMobile" class="mobile-menu-icon">
-			<div id="hamburger" @click="showHideNav()">
+			<div id="hamburger" ref="hamburger" @click="showHideNav()">
 				<div></div>
 				<div></div>
 				<div></div>
@@ -102,7 +121,7 @@ onMounted(() => {
 			</div>
 		</div>
 		<Transition name="slide-down">
-			<nav aria-label="main menu" v-if="!isMobile || mobileMenuShow" @touchstart="handleTouchStart" @touchend="handleTouchEnd">
+			<nav ref="mobileNav" aria-label="main menu" v-if="!isMobile || mobileMenuShow" @touchstart="handleTouchStart" @touchend="handleTouchEnd">
 				<RouterLink v-if="!isMobile" to="/" title="Home" class="home-icon" @click="closeDialogs('home_icon')">
 					<img src="/icons/CS20260822_128.png" alt="CSH App" />
 				</RouterLink>
