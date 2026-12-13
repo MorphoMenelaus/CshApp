@@ -7,16 +7,10 @@
 			<h2 class="julius-sans">Engineering Impact &amp; Recent Architecture</h2>
 		</div>
 		<p>
-			I build high-performance, interactive web applications and websites with clean architecture and seamless user experiences. Most recently, I
-			engineered the data-driven frontend interfaces for a full suite of four interconnected Single Page Applications using the Vue 3 framework. Makrö
-			Gaming Studios required those Vue apps to manage complex, dynamic dashboards and access relational databases via REST APIs and role-based permission
-			systems.
-		</p>
-		<p>
-			Motivated by a commitment to self-driven upskilling and continuous growth, I have spent the past year expanding my engineering toolkit into robust
-			full-stack development. I have transitioned into the React and TypeScript ecosystems, styling responsive interfaces with Tailwind CSS, and building
-			scalable backend environments using Node.js and Express.js. I bridge the gap between beautiful client-side interactivity and secure server-side
-			logic.
+			I build high-performance, interactive web applications with clean, component-driven architecture across Vue 3, React, and TypeScript. Most recently,
+			I engineered the data-driven frontend for a suite of four interconnected Single Page Applications at Makrö Gaming Studios — spanning user-facing
+			portals to complex admin dashboards with role-based permissions. With 10+ years of experience blending graphic design and full-stack capabilities in
+			Node.js and MySQL, I bridge the gap between intuitive UI and scalable server-side logic.
 		</p>
 	</div>
 </template>
@@ -47,7 +41,7 @@ h2 {
 
 p {
 	margin: 15px auto;
-	text-indent: 1.5em;
+	/* text-indent: 1.5em; */
 }
 
 .uiDarkMode #cover-blurb > h2 {

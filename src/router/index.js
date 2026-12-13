@@ -1,6 +1,9 @@
 import { createRouter, createWebHistory } from "vue-router";
 import { dispatchCustomEvent, routerStateService } from "@/dependencies/csh-libs.js";
 import HomeView from "@/views/HomeView.vue";
+import { ref } from "vue";
+
+const savedPosObj = ref({});
 
 // requiredPermissions(array): list of all permissions required for a path location
 // public(bool): Public path overrides any permissions declared in requiredPermissions
@@ -99,15 +102,22 @@ const router = createRouter({
 			});
 		}
 		// If the browser back/forward button is pressed, maintain the saved position
-		if (savedPosition) {
-			return savedPosition;
-		}
+		// if (savedPosition) {
+		// 	return savedPosition;
+		// }
 		// Otherwise, always scroll to the top of the page
-		return { top: 0 };
+		// return { top: 0 };
 	},
 });
 
 router.beforeEach((to, from) => {
+	// The method scrollBehavior(to, from, savedPosition) does not work correctly with the fixed header/footer site layout.
+	// The page scrolls inside #app, not the browser window: main.css makes #app fixed with overflow: hidden auto.
+	// Vue Router’s savedPosition tracks the window’s scroll position, so it won’t capture #app.scrollTop
+	// savedPosObj is a workaround that contains an object for each page. Example - [pageName]: { top: number, left: number }
+	let app = document.getElementById("app");
+	savedPosObj.value[from.name || to.name] = { top: app.scrollTop, left: app.scrollLeft };
+
 	// Force Canonical Route
 	// Strips trailing slash and triggers a clean redirect loop before permission parsing
 	if (to.path !== "/" && to.path.endsWith("/")) {
@@ -158,8 +168,12 @@ router.beforeEach((to, from) => {
 router.afterEach((to, from) => {
 	const container = document.getElementById("app");
 
-	if (container) {
-		container.scrollTo({ top: 0, left: 0, behavior: "instant" });
+	// savedPosObj contains an object for each page. Example - [pageName]: { top: number, left: number }
+	// See comment @router.beforeEach
+	if (savedPosObj.value?.[to.name]) {
+		container.scrollTo(savedPosObj.value?.[to.name]);
+	} else {
+		container.scrollTo({ top: 0, left: 0 });
 	}
 });
 

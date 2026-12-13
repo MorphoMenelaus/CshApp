@@ -41,7 +41,7 @@ function shuffleArray(array) {
 }
 
 onMounted(() => {
-	let newTechStack = techStack.filter((icon) => !icon.class.includes("sql-light"));
+	let newTechStack = techStack.filter((icon) => !icon.class.includes("sql-light") && icon.class.includes("carousel-include"));
 	shuffledTech.value = shuffleArray(newTechStack);
 
 	// This is to fix race conditions on layout calculations for vue3-carousel in marquee mode

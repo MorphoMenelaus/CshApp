@@ -11,6 +11,7 @@ import CoreTechStack from "@/components/CoreTechStack.vue";
 import GitHubCommitEvents from "@/components/GitHubCommitEvents.vue";
 import GitHubContributions from "@/components/GitHubContributions.vue";
 import CarouselTechStack from "@/components/CarouselTechStack.vue";
+import DemosCTA from "@/components/DemosCTA.vue";
 
 const props = defineProps({
 	appState: Object,
@@ -43,17 +44,17 @@ const copyright = inject("copyright");
 				<CoreTechStack />
 				<AdditionalBullets />
 				<div class="btn-link-container">
-					<div>
+					<!-- <div>
 						<a
 							class="btn acrobat-icon"
-							href="/pdf/ChrisHardwickResume2026-09nc.pdf"
+							href="/pdf/ChrisHardwickResume2026-12nc.pdf"
 							title="Download Chris Hardwick Resume PDF"
 							download="ChrisHardwickResume2026.pdf"
 							@click="sendAnalyticsEvent('download', 'resume_link_home')"
 						>
 							Download&nbsp;Resume
 						</a>
-					</div>
+					</div> -->
 					<div>
 						<RouterLink
 							to="/resume"
@@ -63,7 +64,7 @@ const copyright = inject("copyright");
 							>Resume Page</RouterLink
 						>
 					</div>
-					<div>
+					<!-- <div>
 						<a
 							class="btn linkedin linkedin-icon"
 							:href="urls.linkedin.url"
@@ -72,7 +73,7 @@ const copyright = inject("copyright");
 							@click="sendAnalyticsEvent('linkedin', 'linkedin_link')"
 							>{{ urls.linkedin.text }}
 						</a>
-					</div>
+					</div> -->
 					<div>
 						<a class="btn email-icon" @click="contactEmail(true)" title="Contact Me">Contact Me</a>
 					</div>
@@ -82,6 +83,9 @@ const copyright = inject("copyright");
 			<div class="git-container">
 				<GitHubContributions :uiDarkMode="uiDarkMode" :isMobile="isMobile" :windowWidth="windowWidth" />
 				<GitHubCommitEvents />
+			</div>
+			<div class="demos-cta">
+				<DemosCTA />
 			</div>
 			<Disclaimers />
 		</div>
@@ -97,24 +101,35 @@ const copyright = inject("copyright");
 	grid-template-columns: 1fr;
 }
 
-.btn-link-container .btn .arrow {
+.btn-link-container {
+	display: flex;
+	justify-content: space-evenly;
+	margin-top: 2em;
+}
+
+/* .btn-link-container .btn .arrow {
 	display: inline-block;
 	position: relative;
 	right: -5px;
 	font-weight: bold;
 	transform: rotate(-90deg);
 	transition: transform 0.4s ease-in-out;
-}
+} */
 
-.btn-link-container .btn .arrow.rotated {
+/* .btn-link-container .btn .arrow.rotated {
 	transform: rotate(0deg);
-}
+} */
 
 h1,
 h2,
 #title-block h3,
-#latest-summary > h3 {
+#latest-summary > h3,
+.demos-cta > h3 {
 	text-align: center;
+}
+
+.demos-cta {
+	margin-bottom: 1em;
 }
 
 h1 {
@@ -159,26 +174,31 @@ p {
 	flex-direction: column;
 }
 
-#latest-summary {
+#latest-summary,
+.demos-cta {
 	background-color: #e7e7e7;
 	padding: 1em;
 	border: 1px #555 solid;
 	border-radius: 12px;
 }
 
-.uiDarkMode #latest-summary {
+.uiDarkMode #latest-summary,
+.uiDarkMode .demos-cta {
 	background-color: #000;
 }
 
-#latest-summary > h3 {
+#latest-summary > h3,
+.demos-cta > h3 {
 	font-size: 1.25em;
 }
 
-#latest-summary > h2 {
+#latest-summary > h2,
+.demos-cta > h2 {
 	font-weight: bold;
 }
 
-.uiDarkMode #latest-summary > h2 {
+.uiDarkMode #latest-summary > h2,
+.uiDarkMode .demos-cta > h2 {
 	font-weight: normal;
 }
 
@@ -217,32 +237,33 @@ p {
 	z-index: 10000;
 }
 
-.btn-link-container {
+/* .btn-link-container {
 	display: grid;
 	grid-template-columns: repeat(2, 1fr);
 	gap: 1em;
 	justify-items: center;
-}
+	display: flex;
+} */
 
-.btn-link-container > div {
+/* .btn-link-container > div {
 	align-items: center;
 	justify-items: center;
 	width: fit-content;
 	margin: auto;
-}
+} */
 
 .btn-link-container .btn {
 	text-transform: uppercase;
 	font-size: inherit !important;
 }
 
-.btn-link-container > div > * {
+/* .btn-link-container > div > * {
 	min-width: 12em;
 }
 
 .mobile .btn-link-container > div {
 	margin: 10px;
-}
+} */
 
 .mobile .btn span {
 	right: 0;
@@ -281,10 +302,10 @@ p {
 }
 
 @media (max-width: 512px) {
-	.btn-link-container {
+	/* .btn-link-container {
 		grid-template-columns: 1fr;
 		gap: 0.5em;
-	}
+	} */
 }
 
 @media (max-width: 623px) {
@@ -310,7 +331,8 @@ p {
 }
 
 @media (min-width: 768px) {
-	#latest-summary {
+	#latest-summary,
+	.demos-cta {
 		padding: 1em 2em;
 	}
 
@@ -369,7 +391,8 @@ p {
 }
 
 @media (min-width: 992px) {
-	#latest-summary {
+	#latest-summary,
+	.demos-cta {
 		padding: 2em 4em;
 	}
 
@@ -392,17 +415,17 @@ p {
 		gap: 1em;
 	}
 
-	.btn-link-container {
+	/* .btn-link-container {
 		align-items: center;
 		margin-top: 2em;
 		display: grid;
 		grid-template-columns: repeat(2, 1fr);
 		gap: 1em;
 	}
-
-	.btn-link-container > div > * {
+ */
+	/* .btn-link-container > div > * {
 		min-width: 12em;
-	}
+	} */
 }
 
 @media (min-width: 1200px) {
@@ -412,13 +435,13 @@ p {
 }
 
 @media (min-width: 1400px) {
-	.btn-link-container {
+	/* .btn-link-container {
 		grid-template-columns: repeat(4, 1fr);
-	}
+	} */
 
-	.btn-link-container > div > * {
+	/* .btn-link-container > div > * {
 		min-width: unset;
-	}
+	} */
 }
 
 @media (min-width: 1800px) {

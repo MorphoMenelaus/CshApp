@@ -2,72 +2,72 @@
 	{
 		"title": "HTML5",
 		"src": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg",
-		"class": "logo"
+		"class": "logo carousel-include"
 	},
 	{
 		"title": "CSS3",
 		"src": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg",
-		"class": "logo"
+		"class": "logo carousel-include"
 	},
 	{
 		"title": "JavaScript",
 		"src": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-plain.svg",
-		"class": "logo"
+		"class": "logo carousel-include"
 	},
 	{
 		"title": "TypeScript",
 		"src": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg",
-		"class": "logo"
+		"class": "logo carousel-include"
 	},
 	{
 		"title": "Vue 3",
 		"src": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vuejs/vuejs-original.svg",
-		"class": "logo"
+		"class": "logo carousel-include"
 	},
 	{
 		"title": "Vite",
 		"src": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg",
-		"class": "logo"
+		"class": "logo carousel-include"
 	},
 	{
 		"title": "Vitest",
 		"src": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitest/vitest-original.svg",
-		"class": "logo"
+		"class": "logo carousel-include"
 	},
 	{
 		"title": "Pinia",
 		"src": "https://cdn.hardwick.design/svg/pinia-logo.svg",
-		"class": "logo"
+		"class": "logo carousel-include"
 	},
 	{
 		"title": "React",
 		"src": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg",
-		"class": "logo filter"
+		"class": "logo filter carousel-include"
 	},
 	{
 		"title": "Tailwind CSS",
 		"src": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg",
-		"class": "logo filter"
+		"class": "logo filter carousel-include"
 	},
 	{
-		"title": "Git",
+		"title": "Git carousel-include",
 		"src": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg",
 		"class": "logo"
 	},
 	{
 		"title": "GitHub",
 		"src": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg",
-		"class": "logo invert"
+		"class": "logo invert carousel-include"
 	},
 	{
 		"title": "NodeJS",
 		"src": "https://cdn.hardwick.design/svg/nodejs.svg",
-		"class": "logo filter"
+		"class": "logo filter carousel-include"
 	},
 	{
 		"title": "ExpressJS",
 		"src": "https://cdn.hardwick.design/svg/express-logo-white.svg",
-		"class": "logo invert"
+		"class": "logo invert carousel-include"
 	},
 	{
 		"title": "MySQL",
@@ -77,17 +77,17 @@
 	{
 		"title": "MySQL",
 		"src": "https://cdn.hardwick.design/svg/mysql-white.svg",
-		"class": "logo sql-dark"
+		"class": "logo sql-dark carousel-include"
 	},
 	{
 		"title": "ChartJS",
 		"src": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/chartjs/chartjs-original.svg",
-		"class": "logo"
+		"class": "logo carousel-include"
 	},
 	{
 		"title": "Webpack",
 		"src": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/webpack/webpack-original.svg",
-		"class": "logo filter"
+		"class": "logo filter carousel-include"
 	},
 	{
 		"title": "Jest",
@@ -122,12 +122,12 @@
 	{
 		"title": "Photoshop",
 		"src": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/photoshop/photoshop-original.svg",
-		"class": "logo"
+		"class": "logo carousel-include"
 	},
 	{
 		"title": "Illustrator",
 		"src": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/illustrator/illustrator-original.svg",
-		"class": "logo"
+		"class": "logo carousel-include"
 	},
 	{
 		"title": "3Dsmax",

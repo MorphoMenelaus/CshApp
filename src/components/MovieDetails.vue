@@ -146,12 +146,14 @@ p {
 }
 
 .details-box {
-	background-color: rgb(255 255 255 / 60%);
+	background-color: rgb(15 23 42 / 60%);
+	color: rgb(255 255 255 / 88%);
+	backdrop-filter: blur(3px);
 	/* padding-left: 1em;
 	padding-right: 1em; */
 	padding: 1em;
 	border-radius: 12px;
-	border: 1px rgb(128 128 128 / 70%) solid;
+	border: 1px rgb(255 255 255 / 70%) solid;
 	height: fit-content;
 }
 
@@ -222,12 +224,6 @@ button.btn {
 	font-weight: bold;
 }
 
-@media (max-width: 767px) {
-	/* .card {
-		max-height: calc(100vh - 245px);
-	} */
-}
-
 @media (min-width: 768px) {
 	.card {
 		width: 90%;
@@ -259,7 +255,6 @@ button.btn {
 @media (min-width: 1200px) {
 	.card {
 		width: 80%;
-		/* max-height: 75%; */
 	}
 }
 

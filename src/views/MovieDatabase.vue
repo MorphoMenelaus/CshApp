@@ -401,10 +401,9 @@ useWindowEvent("keydown", (e) => {
 		<h1 class="page-header julius-sans">🎞️ Movie Database</h1>
 		<div id="movie-header">
 			<p>
-				This page queries a searchable list of more than 1500 movies in my database containing cast, crew, ratings, etc., and sortable by title, rating,
-				year, director or genra. This UI fully demonstrates database interactions as a guest or public user but additional features are available for
-				registered users. For example, full editing abilities for each entry if your account has edit permissions or favorites can be saved to your
-				registred account with any access level.
+				Query a searchable catalog of 1,500+ films backed by a Node.js/Express REST API and MySQL relational database, featuring server-side pagination,
+				multi-field sorting (title, rating, year, director, genre), and live search filtering. Public visitors can browse and inspect full cast/crew
+				details, while authenticated users unlock role-based features including personal favorites and full CRUD record editing.
 			</p>
 		</div>
 
@@ -466,7 +465,7 @@ useWindowEvent("keydown", (e) => {
 							<picture>
 								<source :srcset="`${cdnImageBaseUrl}${item.slug}.webp`" type="image/webp" />
 								<source :srcset="`${cdnImageBaseUrl}${item.slug}.jpg`" type="image/jpeg" />
-								<img :src="`${cdnImageBaseUrl}${item.slug}.jpg`" :alt="item.title" :title="item.title" />
+								<img :src="`${cdnImageBaseUrl}${item.slug}.jpg`" :alt="item.title" />
 							</picture>
 						</div>
 						<span v-if="item.content_rating.length > 0" class="content-rating">{{ item.content_rating }}</span>
@@ -575,6 +574,26 @@ h2 {
 .uiDarkMode .card .inner {
 	background-color: #313b64;
 	color: inherit;
+}
+
+.card .inner {
+	transition:
+		box-shadow 0.2s,
+		border-color 0.2s;
+	box-shadow: 0px 0px 0px rgb(0 0 0 / 0%);
+}
+
+.card .inner:hover,
+.card .inner:focus-visible {
+	box-shadow: 0px 1px 6px 2px rgb(68 0 255 / 40%);
+	border-color: #fff;
+	background-color: #9faeef;
+}
+
+.uiDarkMode .card .inner:hover,
+.uiDarkMode .card .inner:focus-visible {
+	box-shadow: 0px 1px 6px 2px rgb(68 0 255 / 80%);
+	background-color: #2a3355;
 }
 
 .title-description {

@@ -1,21 +1,17 @@
 <template>
 	<ul id="cover-bullets">
 		<li>
-			<strong>Development Versatility:</strong> Offering 15+ years of cross-functional tech experience, spanning from early Software QA at Apple to
-			designing and building complex, data-driven single-page applications.
+			<strong>Development Versatility:</strong> Offering 15+ years of cross-functional tech experience, spanning from early Software QA at both Apple and
+			Autodesk to designing and building complex, data-driven single-page applications.
 		</li>
 		<li>
-			<strong>Adaptive Frontend Expertise:</strong> Deeply proficient in modern UI architecture (Vue 3, TypeScript, Vite), leveraging an intuitive grasp
-			of component lifecycle and state management to rapidly expand my skill set into modern React frameworks.
-		</li>
-		<li>
-			<strong>Hybrid Design & Architecture:</strong> Blending an extensive background in graphic design and mobile-first intrinsic layout design
-			(CSS&nbsp;Grid/Flexbox, container queries) with strict engineering practices, ensuring pixel-perfect delivery without compromising backend API
+			<strong>Hybrid Design & Architecture:</strong> Blends an extensive background in graphic design and mobile-first intrinsic layout
+			(CSS&nbsp;Grid/Flexbox, container queries) with strict engineering practices, to ensure pixel-perfect delivery without compromising backend API
 			efficiency.
 		</li>
 		<li>
-			<strong>Proven Backend Engine:</strong> Bringing strong, production-tested proficiency in Node.js, Express.js, and SQL database optimization to
-			drive multi-tenant enterprise applications and robust role-based access control systems.
+			<strong>Modern UI Architecture:</strong> Demonstrated production proficiency in leveraging component lifecycle and state management into
+			multi-tenant enterprise applications with robust role-based access control systems.
 		</li>
 	</ul>
 </template>

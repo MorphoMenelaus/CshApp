@@ -151,7 +151,7 @@ onMounted(() => {
 			<div class="btn-container top">
 				<a
 					class="btn acrobat-icon"
-					href="/pdf/ChrisHardwickResume2026-09nc.pdf"
+					href="/pdf/ChrisHardwickResume2026-12nc.pdf"
 					title="Download Chris Hardwick Resume PDF"
 					download="ChrisHardwickResume2026.pdf"
 					@click="sendAnalyticsEvent('download', 'resume_link')"
