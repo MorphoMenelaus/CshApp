@@ -44,17 +44,6 @@ const copyright = inject("copyright");
 				<CoreTechStack />
 				<AdditionalBullets />
 				<div class="btn-link-container">
-					<!-- <div>
-						<a
-							class="btn acrobat-icon"
-							href="/pdf/ChrisHardwickResume2026-12nc.pdf"
-							title="Download Chris Hardwick Resume PDF"
-							download="ChrisHardwickResume2026.pdf"
-							@click="sendAnalyticsEvent('download', 'resume_link_home')"
-						>
-							Download&nbsp;Resume
-						</a>
-					</div> -->
 					<div>
 						<RouterLink
 							to="/resume"
@@ -64,16 +53,6 @@ const copyright = inject("copyright");
 							>Resume Page</RouterLink
 						>
 					</div>
-					<!-- <div>
-						<a
-							class="btn linkedin linkedin-icon"
-							:href="urls.linkedin.url"
-							:title="urls.linkedin.title"
-							target="_blank"
-							@click="sendAnalyticsEvent('linkedin', 'linkedin_link')"
-							>{{ urls.linkedin.text }}
-						</a>
-					</div> -->
 					<div>
 						<a class="btn email-icon" @click="contactEmail(true)" title="Contact Me">Contact Me</a>
 					</div>

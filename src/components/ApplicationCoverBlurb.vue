@@ -8,9 +8,9 @@
 		</div>
 		<p>
 			I build high-performance, interactive web applications with clean, component-driven architecture across Vue 3, React, and TypeScript. Most recently,
-			I engineered the data-driven frontend for a suite of four interconnected Single Page Applications at Makrö Gaming Studios — spanning user-facing
-			portals to complex admin dashboards with role-based permissions. With 10+ years of experience blending graphic design and full-stack capabilities in
-			Node.js and MySQL, I bridge the gap between intuitive UI and scalable server-side logic.
+			I&nbsp;engineered the data-driven frontend for a suite of four interconnected Single Page Applications at Makrö Gaming Studios — spanning
+			user-facing portals to complex admin dashboards with role-based permissions. With 10+ years of experience blending graphic design and full-stack
+			capabilities in Node.js and MySQL, I bridge the gap between intuitive UI and scalable server-side logic.
 		</p>
 	</div>
 </template>

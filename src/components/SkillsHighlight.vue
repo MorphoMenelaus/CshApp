@@ -67,8 +67,17 @@ ul {
 
 .btn-link-container {
 	display: flex;
+	flex-flow: row wrap;
 	justify-content: space-evenly;
 	width: 100%;
+}
+
+.btn-link-container > div {
+	margin: 0 0.5rem 1rem;
+
+	@media (min-width: 1445px) {
+		margin: 0 0.5rem;
+	}
 }
 
 .linkedin,
