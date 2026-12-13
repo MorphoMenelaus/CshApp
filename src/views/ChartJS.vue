@@ -24,6 +24,8 @@ useWindowEvent("uiDarkModeChange", (e) => {
 			<h1 class="page-header julius-sans center stroke">Visualizing Data</h1>
 			<h2 class="page-header">ChartJS Demos <i class="icon devicon-chartjs-plain" title="ChartJS"></i></h2>
 			<h3 class="page-header">Hourly Weather data and Daily Market data visualized using the ChartJS library</h3>
+			<p class="text-center">Built with Vue 3 • Chart.js • REST APIs • Dynamic Multi-Axis Scaling</p>
+			<small>Weather data via Open-Meteo / NOAA • Economic data via FRED&circledR;</small>
 		</div>
 		<WeatherBasic :appState="appState" :isMobile="isMobile" :windowWidth="windowWidth" :theme="theme" />
 		<StockCharts :appState="appState" :isMobile="isMobile" :windowWidth="windowWidth" :theme="theme" />
@@ -46,6 +48,11 @@ useWindowEvent("uiDarkModeChange", (e) => {
 .icon {
 	top: 0.1em;
 	position: relative;
+}
+
+small {
+	text-align: center;
+	display: block;
 }
 
 @media (max-width: 767px) {

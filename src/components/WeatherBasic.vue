@@ -4,15 +4,10 @@
 			<div id="description-box">
 				<h1 class="julius-sans">⛅ {{ forecastDayText }} Weather Forecast</h1>
 				<p>
-					This data is retrieved by a REST API call for up-to-date weather and is the combined reliable NOAA GFS weather model with rapid updating
-					HRRR weather model.
+					Live hourly forecast data retrieved via a REST API combining the NOAA GFS and rapid-updating HRRR weather models. Raw API payloads are
+					parsed, normalized, and plotted across three synchronized Y-axes (temperature, precipitation probability, and accumulation) with dynamic
+					controls for city selection, forecast window, and unit conversion.
 				</p>
-				<p>
-					For the purposes of demonstrating ChartJS usage, I needed a continuous, constantly changing dataset and weather data is a great use-case for
-					that.
-				</p>
-				<p>The graph is plotted based on data as returned by a weather API service and formatted to make the data more readable.</p>
-				<small>No promises or guarantees of forecasts.</small>
 			</div>
 			<div id="weather-box">
 				<div class="input-container">
@@ -56,8 +51,7 @@
 				</div>
 				<div class="attribution">
 					<small
-						>REST API weather data by
-						<a href="https://open-meteo.com/" title="Go to Open-Meteo.com" target="_blank"> Open-Meteo.com </a>&nbsp;|&nbsp;
+						>Weather data by <a href="https://open-meteo.com/" title="Go to Open-Meteo.com" target="_blank"> Open-Meteo.com </a>&nbsp;|&nbsp;
 						<a href="https://github.com/open-meteo/open-meteo/blob/main/LICENSE" title="Read licence here" target="_blank">Licence here</a>
 					</small>
 				</div>
@@ -439,7 +433,7 @@ small {
 }
 
 #description-box p {
-	text-indent: 1.5em;
+	/* text-indent: 1.5em; */
 	width: 95%;
 	margin: auto auto 1em;
 }

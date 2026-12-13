@@ -3,14 +3,9 @@
 		<div id="description-box">
 			<h1 class="julius-sans">📈 Market Summary Graphs</h1>
 			<p>
-				REST API data provided by the Federal Reserve Bank of St. Louis (FRED&reg;) and contains frequently updated US and regional economic series (end
-				of day trading, for this API), updated from a variety of sources most of which are US government agencies.
+				Historical and daily economic series data retrieved via the Federal Reserve Bank of St. Louis (FRED®) REST API. Demonstrates asynchronous
+				time-series fetching, dynamic date-range filtering (30 days to 24 months), and responsive canvas re-rendering across multiple market indices.
 			</p>
-			<p>
-				For the purposes of demonstrating ChartJS usage, I needed a continuous, constantly changing dataset and a markets / stock-index REST API seemed
-				to fit the bill.
-			</p>
-			<small>This is just for demonstration puposes... Please don't try to be the Wolf of Wall Street with this.</small>
 		</div>
 		<div id="stocks">
 			<div class="input-fields">
@@ -341,7 +336,7 @@ export default {
 }
 
 #description-box p {
-	text-indent: 1.5em;
+	/* text-indent: 1.5em; */
 	width: 95%;
 	margin: auto auto 1em;
 	text-align: left;
