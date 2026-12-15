@@ -55,7 +55,7 @@ h4 {
 
 .ul-grid {
 	display: grid;
-	gap: 0.75em;
+	gap: 1em;
 	justify-items: center;
 	margin: auto;
 	width: fit-content;
@@ -68,7 +68,8 @@ h4 {
 
 .card {
 	height: 100%;
-	padding: 1.2em;
+	/* max-width: 520px; */
+	padding: 2em;
 	color: var(--vt-c-text-light-3);
 	background-color: aliceblue;
 	border-radius: 12px;

@@ -143,7 +143,7 @@ onMounted(() => {
 </script>
 <template>
 	<main v-bind="$attrs">
-		<div id="layout-container">
+		<div id="main-layout-inner">
 			<div id="resume-header">
 				<h1 class="page-header julius-sans stroke">Chris Hardwick</h1>
 				<h2 class="page-header">Resume</h2>
@@ -301,12 +301,6 @@ onMounted(() => {
 	margin: 15px auto;
 	display: block;
 	width: fit-content;
-}
-
-#layout-container {
-	width: 98%;
-	margin: 15px auto;
-	padding-bottom: 45px;
 }
 
 #resume-header {
@@ -486,28 +480,6 @@ onMounted(() => {
 @media (min-width: 992px) {
 	.profile-inner {
 		padding: 2em 4em;
-	}
-
-	#layout-container {
-		width: 90%;
-	}
-}
-
-@media (min-width: 1200px) {
-	#layout-container {
-		width: 80%;
-	}
-}
-
-@media (min-width: 1800px) {
-	#layout-container {
-		width: 70%;
-	}
-}
-
-@media (min-width: 2200px) {
-	#layout-container {
-		width: 60%;
 	}
 }
 </style>

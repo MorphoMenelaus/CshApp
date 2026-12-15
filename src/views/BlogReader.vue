@@ -123,7 +123,7 @@ onMounted(() => {
 <template>
 	<main v-bind="$attrs">
 		<h1 class="page-header julius-sans">Blog</h1>
-		<div id="blogs">
+		<div id="main-layout-inner">
 			<div>
 				<div class="blog-intro">
 					<p>
@@ -275,12 +275,6 @@ h3 {
 	font-size: 1em;
 }
 
-#blogs {
-	width: 98%;
-	margin: 15px auto;
-	padding-bottom: 45px;
-}
-
 #status-container {
 	display: flex;
 	justify-content: center;
@@ -366,32 +360,5 @@ h3 {
 	padding: 5px 15px;
 	background-color: #ff0;
 	font-weight: bold;
-}
-
-@media (min-width: 768px) {
-}
-
-@media (min-width: 992px) {
-	#blogs {
-		width: 90%;
-	}
-}
-
-@media (min-width: 1200px) {
-	#blogs {
-		width: 80%;
-	}
-}
-
-@media (min-width: 1800px) {
-	#blogs {
-		width: 70%;
-	}
-}
-
-@media (min-width: 2200px) {
-	#blogs {
-		width: 60%;
-	}
 }
 </style>

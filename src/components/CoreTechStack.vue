@@ -94,10 +94,11 @@ h4 {
 
 .ul-grid {
 	display: grid;
-	gap: 0.75em;
+	gap: 1em;
 	justify-items: center;
 	margin: auto;
-	width: fit-content;
+	/* width: fit-content; */
+	width: 100%;
 }
 
 .ul-grid > div {
@@ -133,20 +134,16 @@ img.logo {
 
 @media (min-width: 768px) {
 	.ul-grid {
-		width: 100%;
 		grid-template-columns: repeat(2, 1fr);
+		max-width: 720px;
+		margin-inline: auto;
 	}
 }
 
-@media (min-width: 1024px) {
-	.ul-grid {
-		grid-template-columns: repeat(2, 1fr);
-	}
-}
-
-@media (min-width: 1400px) {
+@media (min-width: 1200px) {
 	.ul-grid {
 		grid-template-columns: repeat(4, 1fr);
+		max-width: none;
 	}
 }
 </style>

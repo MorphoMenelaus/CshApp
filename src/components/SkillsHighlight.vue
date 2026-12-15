@@ -42,10 +42,9 @@ import urls from "@/dependencies/commonUrls.json";
 	flex-direction: column;
 	/* justify-content: space-around; */
 	align-items: center;
-	margin: 30px auto;
+	margin: 0 auto 1em;
 	font-size: 1.4rem;
-	width: 50%;
-	padding: 0 30px;
+	padding: 0 1em;
 	color: rgb(25 25 25);
 }
 
@@ -94,7 +93,6 @@ ul {
 .mobile .btn.linkedin-icon {
 	padding-right: 15px;
 	text-align: center;
-	margin: 15px 5px;
 }
 
 .mobile .btn.acrobat-icon::after,

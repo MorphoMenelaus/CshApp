@@ -42,7 +42,7 @@ onBeforeMount(() => {
 
 <template>
 	<main v-bind="$attrs">
-		<div id="about" :class="isMobile ? 'mobile' : ''">
+		<div id="main-layout-inner" :class="isMobile ? 'mobile' : ''">
 			<div id="serverInfo" v-if="appState?.isLoggedOn">
 				<small class="version" v-if="serverVersion"
 					>Server Version: <span>{{ serverVersion }}</span></small
@@ -93,17 +93,6 @@ onBeforeMount(() => {
 #view {
 	margin: 15px auto;
 	padding: 0 0.8em 0.8em;
-}
-
-#about {
-	width: 100%;
-	margin: 15px auto;
-}
-
-#about {
-	width: 98%;
-	margin: 15px auto;
-	padding-bottom: 45px;
 }
 
 .about-img {
@@ -240,7 +229,7 @@ a.btn.large {
 	height: 48px;
 }
 
-#about #privacy h3 {
+#main-layout-inner #privacy h3 {
 	font-size: 1.25em;
 }
 
@@ -308,28 +297,6 @@ a.about-img:hover {
 @media (min-width: 992px) {
 	#profile {
 		padding: 2em 4em;
-	}
-
-	#about {
-		width: 90%;
-	}
-}
-
-@media (min-width: 1200px) {
-	#about {
-		width: 80%;
-	}
-}
-
-@media (min-width: 1800px) {
-	#about {
-		width: 70%;
-	}
-}
-
-@media (min-width: 2200px) {
-	#about {
-		width: 60%;
 	}
 }
 </style>

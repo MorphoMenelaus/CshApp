@@ -274,6 +274,7 @@ span.link {
 	font-weight: bold;
 	z-index: 4;
 	color: #000;
+	display: none;
 }
 
 .uiDarkMode .register-link {
