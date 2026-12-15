@@ -6,15 +6,17 @@ const route = useRoute();
 </script>
 
 <template>
-	<h1 :class="['julius-sans stroke name', { about: route.name === 'about' }]">
-		<RouterLink to="/about" title="Chris Hardwick | Professional Profile" :disabled="route.name === 'about'">Chris Hardwick</RouterLink>
-	</h1>
-	<div id="tagline-box">
-		<Available />
-		<h2>Vue 3, React &amp; Node.js Developer</h2>
-		<h3>Front-End Web Developer</h3>
-		<h3>Graphic Design Background</h3>
-		<span class="text-center map-pin">Atlanta, GA | On-site, Hybrid, Remote</span>
+	<div>
+		<h1 :class="['julius-sans stroke name', { about: route.name === 'about' }]">
+			<RouterLink to="/about" title="Chris Hardwick | Professional Profile" :disabled="route.name === 'about'">Chris Hardwick</RouterLink>
+		</h1>
+		<div id="tagline-box">
+			<Available />
+			<h2>Vue 3, React &amp; Node.js Developer</h2>
+			<h3>Front-End Web Developer</h3>
+			<h3>Graphic Design Background</h3>
+			<span class="text-center map-pin">Atlanta, GA | On-site, Hybrid, Remote</span>
+		</div>
 	</div>
 </template>
 

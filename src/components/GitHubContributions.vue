@@ -183,7 +183,6 @@ h3 {
 }
 
 #github-grid {
-	margin: 1em auto;
 	background-color: #e7e7e7;
 	width: fit-content;
 	padding: 1em;

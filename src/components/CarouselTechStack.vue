@@ -16,13 +16,13 @@ const config = {
 	itemsToShow: 1.5,
 	snapAlign: "center",
 	marquee: true,
-	marqueeSpeed: 50,
+	marqueeSpeed: 35,
 	wrapAround: true,
 };
 
 const createBreakpointConfig = () => {
 	// setup all the breakpoints to keep the icons even and consistent
-	let offset = 110;
+	let offset = 80;
 	let breakItems = {};
 	let maxWidth = 3400; // max viewport width
 	for (let i = 300; i < maxWidth; i += 200) {
@@ -71,7 +71,7 @@ onBeforeMount(() => {
 			<Slide class="tech-container" v-for="(slide, i) in shuffledTech" :key="i">
 				<div class="carousel__item">
 					<div class="item-container" :title="slide.title">
-						<img :class="slide.class" :src="slide.src" width="50" height="50" />
+						<img :class="slide.class" :src="slide.src" width="30" height="30" />
 						<div class="icon-overlay">
 							<span class="text-stroke">{{ slide.title }}</span>
 						</div>
@@ -116,6 +116,8 @@ onBeforeMount(() => {
 img.logo {
 	display: flex;
 	justify-self: center;
+	width: 30px;
+	height: 30px;
 }
 
 .filter {

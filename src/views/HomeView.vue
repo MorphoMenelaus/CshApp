@@ -32,11 +32,9 @@ const copyright = inject("copyright");
 			<RouterLink class="unverified" to="/verify">Click to Verify Account</RouterLink>
 		</div>
 
-		<div id="main-home-layout">
+		<div id="main-layout-inner">
 			<div id="title-block">
-				<div>
-					<TaglineBox />
-				</div>
+				<TaglineBox />
 				<SkillsHighlight />
 			</div>
 			<div id="latest-summary">
@@ -78,6 +76,8 @@ const copyright = inject("copyright");
 .git-container {
 	display: grid;
 	grid-template-columns: 1fr;
+	gap: 1em;
+	margin-bottom: 1em;
 }
 
 .btn-link-container {
@@ -107,10 +107,6 @@ h2,
 	text-align: center;
 }
 
-.demos-cta {
-	margin-bottom: 1em;
-}
-
 h1 {
 	font-size: 2.5em;
 }
@@ -138,6 +134,7 @@ p {
 
 #main-home-layout {
 	width: 98%;
+	max-width: 78rem;
 	margin: 15px auto;
 	padding-bottom: 45px;
 }
@@ -146,6 +143,12 @@ p {
 .flex-block {
 	display: flex;
 	font-size: 18px;
+	align-items: center;
+	gap: 1em;
+}
+
+#title-block > div {
+	flex: 1;
 }
 
 .mobile #title-block,
@@ -159,6 +162,7 @@ p {
 	padding: 1em;
 	border: 1px #555 solid;
 	border-radius: 12px;
+	margin-bottom: 1em;
 }
 
 .uiDarkMode #latest-summary,
@@ -216,33 +220,10 @@ p {
 	z-index: 10000;
 }
 
-/* .btn-link-container {
-	display: grid;
-	grid-template-columns: repeat(2, 1fr);
-	gap: 1em;
-	justify-items: center;
-	display: flex;
-} */
-
-/* .btn-link-container > div {
-	align-items: center;
-	justify-items: center;
-	width: fit-content;
-	margin: auto;
-} */
-
 .btn-link-container .btn {
 	text-transform: uppercase;
 	font-size: inherit !important;
 }
-
-/* .btn-link-container > div > * {
-	min-width: 12em;
-}
-
-.mobile .btn-link-container > div {
-	margin: 10px;
-} */
 
 .mobile .btn span {
 	right: 0;
@@ -375,10 +356,6 @@ p {
 		padding: 2em 4em;
 	}
 
-	#main-home-layout {
-		width: 90%;
-	}
-
 	h2 {
 		font-size: 2em;
 	}
@@ -392,46 +369,6 @@ p {
 	.git-container {
 		grid-template-columns: 1fr 1fr;
 		gap: 1em;
-	}
-
-	/* .btn-link-container {
-		align-items: center;
-		margin-top: 2em;
-		display: grid;
-		grid-template-columns: repeat(2, 1fr);
-		gap: 1em;
-	}
- */
-	/* .btn-link-container > div > * {
-		min-width: 12em;
-	} */
-}
-
-@media (min-width: 1200px) {
-	#main-home-layout {
-		width: 80%;
-	}
-}
-
-@media (min-width: 1400px) {
-	/* .btn-link-container {
-		grid-template-columns: repeat(4, 1fr);
-	} */
-
-	/* .btn-link-container > div > * {
-		min-width: unset;
-	} */
-}
-
-@media (min-width: 1800px) {
-	#main-home-layout {
-		width: 70%;
-	}
-}
-
-@media (min-width: 2200px) {
-	#main-home-layout {
-		width: 60%;
 	}
 }
 </style>

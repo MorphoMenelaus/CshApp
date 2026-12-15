@@ -1,60 +1,58 @@
 <template>
 	<div>
-		<div id="weather-container">
-			<div id="description-box">
-				<h1 class="julius-sans">⛅ {{ forecastDayText }} Weather Forecast</h1>
-				<p>
-					Live hourly forecast data retrieved via a REST API combining the NOAA GFS and rapid-updating HRRR weather models. Raw API payloads are
-					parsed, normalized, and plotted across three synchronized Y-axes (temperature, precipitation probability, and accumulation) with dynamic
-					controls for city selection, forecast window, and unit conversion.
-				</p>
+		<div id="description-box">
+			<h1 class="julius-sans">⛅ {{ forecastDayText }} Weather Forecast</h1>
+			<p>
+				Live hourly forecast data retrieved via a REST API combining the NOAA GFS and rapid-updating HRRR weather models. Raw API payloads are parsed,
+				normalized, and plotted across three synchronized Y-axes (temperature, precipitation probability, and accumulation) with dynamic controls for
+				city selection, forecast window, and unit conversion.
+			</p>
+		</div>
+		<div id="weather-box">
+			<div class="input-container">
+				<label for="forecastDays">Forecast</label>
+				<select id="forecastDays" v-model="forecastDays">
+					<option v-for="(item, index) in forecastDaysOptions" :key="index" :value="item.value">
+						{{ item.text }}
+					</option>
+				</select>
+				<label for="location">City</label>
+				<select id="location" v-model="location">
+					<option v-for="(item, index) in locationOptions" :key="index" :value="item">{{ item.city }}</option>
+				</select>
+				<label v-if="!isMobile" for="units">Units</label>
+				<select v-if="!isMobile" id="units" v-model="selectedUnits">
+					<option v-for="(item, index) in unitsOptions" :key="index" :value="item">{{ item }}</option>
+				</select>
+				<small v-if="!isMobile"
+					>Latitude: {{ location.lat }} | Longitude: {{ location.long }}<br /><span :title="`${weatherData?.elevation} meters above sea level`">
+						Elevation: {{ weatherData?.elevation }}m asl
+					</span></small
+				>
 			</div>
-			<div id="weather-box">
-				<div class="input-container">
-					<label for="forecastDays">Forecast</label>
-					<select id="forecastDays" v-model="forecastDays">
-						<option v-for="(item, index) in forecastDaysOptions" :key="index" :value="item.value">
-							{{ item.text }}
-						</option>
-					</select>
-					<label for="location">City</label>
-					<select id="location" v-model="location">
-						<option v-for="(item, index) in locationOptions" :key="index" :value="item">{{ item.city }}</option>
-					</select>
-					<label v-if="!isMobile" for="units">Units</label>
-					<select v-if="!isMobile" id="units" v-model="selectedUnits">
-						<option v-for="(item, index) in unitsOptions" :key="index" :value="item">{{ item }}</option>
-					</select>
-					<small v-if="!isMobile"
-						>Latitude: {{ location.lat }} | Longitude: {{ location.long }}<br /><span :title="`${weatherData?.elevation} meters above sea level`">
-							Elevation: {{ weatherData?.elevation }}m asl
-						</span></small
-					>
-				</div>
-				<div v-if="weatherDateTime" class="weather-time">
-					<small>Last refreshed: {{ weatherDateTime.toLocaleString() }}</small>
-					<button v-if="weatherRefreshButton" class="btn" @click="getWeatherData()">Refresh Data</button>
-				</div>
-				<div id="weather">
-					<Transition name="fade">
-						<div v-if="showHideLoader" id="loading-icon" class="loading">
-							<div class="spinner-pulse"></div>
-						</div>
-					</Transition>
-					<span class="mobile-message" v-if="isMobile">Tap graph for details</span>
-					<canvas id="weather-graph" v-if="!weatherData?.error"></canvas>
-					<div v-else id="weather-error">
-						<h1>Weather service API not responding.</h1>
-						<h2>Please, check again later.</h2>
-						<h3>{{ weatherData?.reason }}</h3>
+			<div v-if="weatherDateTime" class="weather-time">
+				<small>Last refreshed: {{ weatherDateTime.toLocaleString() }}</small>
+				<button v-if="weatherRefreshButton" class="btn" @click="getWeatherData()">Refresh Data</button>
+			</div>
+			<div id="weather">
+				<Transition name="fade">
+					<div v-if="showHideLoader" id="loading-icon" class="loading">
+						<div class="spinner-pulse"></div>
 					</div>
+				</Transition>
+				<span class="mobile-message" v-if="isMobile">Tap graph for details</span>
+				<canvas id="weather-graph" v-if="!weatherData?.error"></canvas>
+				<div v-else id="weather-error">
+					<h1>Weather service API not responding.</h1>
+					<h2>Please, check again later.</h2>
+					<h3>{{ weatherData?.reason }}</h3>
 				</div>
-				<div class="attribution">
-					<small
-						>Weather data by <a href="https://open-meteo.com/" title="Go to Open-Meteo.com" target="_blank"> Open-Meteo.com </a>&nbsp;|&nbsp;
-						<a href="https://github.com/open-meteo/open-meteo/blob/main/LICENSE" title="Read licence here" target="_blank">Licence here</a>
-					</small>
-				</div>
+			</div>
+			<div class="attribution">
+				<small
+					>Weather data by <a href="https://open-meteo.com/" title="Go to Open-Meteo.com" target="_blank"> Open-Meteo.com </a>&nbsp;|&nbsp;
+					<a href="https://github.com/open-meteo/open-meteo/blob/main/LICENSE" title="Read licence here" target="_blank">Licence here</a>
+				</small>
 			</div>
 		</div>
 	</div>
@@ -444,12 +442,6 @@ small {
 	/* color: #c1c1c1; */
 }
 
-#weather-container {
-	width: 98%;
-	margin: 15px auto;
-	padding-bottom: 45px;
-}
-
 #weather {
 	position: relative;
 	background-color: #dbdbdb;
@@ -617,10 +609,6 @@ small span {
 }
 
 @media (min-width: 992px) {
-	#weather-container {
-		width: 90%;
-	}
-
 	#weather {
 		padding: 15px;
 	}
@@ -629,24 +617,6 @@ small span {
 @media (min-width: 1024px) {
 	#description-box {
 		padding: 5px 45px 45px;
-	}
-}
-
-@media (min-width: 1200px) {
-	#weather-container {
-		width: 80%;
-	}
-}
-
-@media (min-width: 1800px) {
-	#weather-container {
-		width: 70%;
-	}
-}
-
-@media (min-width: 2200px) {
-	#weather-container {
-		width: 60%;
 	}
 }
 </style>

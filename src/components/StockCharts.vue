@@ -350,7 +350,6 @@ export default {
 
 #markets {
 	position: relative;
-	width: 98%;
 	margin: auto;
 }
 
@@ -549,29 +548,6 @@ canvas#stocks-graph {
 @media (min-width: 1024px) {
 	#description-box {
 		padding: 5px 45px 45px;
-	}
-}
-
-@media (min-width: 992px) {
-	#markets {
-		width: 90%;
-	}
-}
-@media (min-width: 1200px) {
-	#markets {
-		width: 80%;
-	}
-}
-
-@media (min-width: 1800px) {
-	#markets {
-		width: 70%;
-	}
-}
-
-@media (min-width: 2200px) {
-	#markets {
-		width: 60%;
 	}
 }
 </style>
