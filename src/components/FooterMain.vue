@@ -79,11 +79,12 @@ h3 {
 
 a.footer-link,
 span.footer-link {
-	color: #7ab5ff;
-	margin-right: 15px;
-	text-decoration: none;
-	padding: 0 15px 0 7px;
+	color: #fff;
 	border-radius: 6px;
+	margin-right: 15px;
+	padding: 0 15px 0 7px;
+	text-decoration: none;
+	text-transform: uppercase;
 }
 
 a.footer-link:hover,

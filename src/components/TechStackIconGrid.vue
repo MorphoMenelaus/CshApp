@@ -94,7 +94,6 @@ img.logo {
 
 .icon-overlay span {
 	color: #fff;
-	font-size: 0.9em;
 	font-weight: bold;
 	position: absolute;
 	bottom: 0.25em;

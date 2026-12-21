@@ -298,7 +298,7 @@ onMounted(() => {
 }
 
 .btn {
-	margin: 15px auto;
+	/* margin: 15px auto; */
 	display: block;
 	width: fit-content;
 }
@@ -358,11 +358,12 @@ onMounted(() => {
 	display: flex;
 	flex-direction: row;
 	justify-self: center;
-	justify-content: space-evenly;
+	justify-content: center;
 	align-items: baseline;
 	width: 100%;
 	margin: auto;
 	font-size: 18px;
+	gap: 2em;
 }
 
 .btn-container button {
