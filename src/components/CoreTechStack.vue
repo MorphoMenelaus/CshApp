@@ -122,6 +122,10 @@ h4 {
 	margin: 0 0.25em;
 }
 
+.devicon-react-original {
+	font-size: 1.08em;
+}
+
 img.logo {
 	filter: grayscale(1);
 	height: 0.94em;
