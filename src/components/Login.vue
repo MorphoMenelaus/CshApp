@@ -73,6 +73,7 @@
 import { provide, inject } from "vue";
 import router from "@/router";
 import { useWindowEvent } from "@/composables/useCommonEvents.js";
+import { tokenInterceptFetch } from "@/dependencies/csh-libs.js";
 
 const user = import.meta.env.VITE_APP_GUEST_USER;
 const password = import.meta.env.VITE_APP_GUEST_PASS;
@@ -122,7 +123,7 @@ export default {
 			handler(res) {
 				if (res?.forced) {
 					this.updateStatus(res);
-					this.logout();
+					this.logout(true);
 				}
 			},
 			deep: true,
@@ -205,37 +206,31 @@ export default {
 			this.mobileDropdownEvent(true);
 			this.dialog.showModal();
 		},
-		async logout() {
+		async logout(forced = false) {
 			this.showHideLoader(true);
-
-			let body = {
-				userName: this.appState.userName,
-			};
 
 			try {
 				this.dialog.close();
 
-				let headerObj = new Headers();
-				headerObj.append("Content-Type", "application/json; charset=utf-8");
-				let requestUrl = new URL("/api/auth/logout", this.baseUrl);
+				if (!forced) {
+					let headerObj = new Headers();
+					headerObj.append("Content-Type", "application/json; charset=utf-8");
+					headerObj.append("Authorization", `Bearer ${this.appState.accessToken}`);
 
-				let request = new Request(requestUrl.toString(), {
-					method: "POST",
-					headers: headerObj,
-					body: JSON.stringify(body),
-				});
+					let requestUrl = new URL("/api/auth/logout", this.baseUrl);
+					let request = new Request(requestUrl.toString(), {
+						method: "POST",
+						headers: headerObj,
+					});
 
-				let response = await fetch(request);
-
-				if (response.ok) {
-					let updateAppState = {};
-					this.updateAppState(updateAppState);
-					this.initialSetup();
-					localStorage.clear();
+					await tokenInterceptFetch(request);
 				}
-			} catch (e) {
-				console.error(e);
+			} catch (err) {
+				console.error("Logout error:", err);
 			} finally {
+				this.updateAppState({});
+				this.initialSetup();
+				localStorage.clear();
 				this.showHideLoader(false);
 				router.push("/");
 			}

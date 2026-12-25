@@ -1,5 +1,5 @@
 /*!
- * CSH Classes and Utilities v0.4.5
+ * CSH Classes and Utilities v0.5.0
  * (c) 2026 Chris Hardwick
  */
 
@@ -286,57 +286,50 @@ async function accessTokenCheck(appState) {
 
 async function refreshAccessToken(appState) {
 	try {
-		let body = {
-			accessToken: appState?.accessToken,
+		const body = {
 			refreshToken: appState?.refreshToken,
 		};
 
-		let headerObj = new Headers();
+		const headerObj = new Headers();
 		headerObj.append("Content-Type", "application/json; charset=utf-8");
-		let requestUrl = new URL("/api/auth/refresh", onsiteServerUrl || window.location.origin);
+		const requestUrl = new URL("/api/auth/refresh", onsiteServerUrl || window.location.origin);
 
-		let request = new Request(requestUrl.toString(), {
+		const request = new Request(requestUrl.toString(), {
 			method: "POST",
 			headers: headerObj,
 			body: JSON.stringify(body),
 		});
 
 		const response = await fetch(request);
+		const data = await response.json().catch(() => ({}));
 
-		if (!response.ok) {
-			let res = {
+		if (!response.ok || !data?.success) {
+			const errPayload = {
 				code: response.status,
-				message: response.message ? response.message : "Account is already logged into on another device",
-				success: response.ok,
+				message: data?.message || "Session expired. Please log in again.",
+				success: false,
 				forced: true,
 			};
-			dispatchCustomEvent("forceLogout", res);
-			return res;
+			dispatchCustomEvent("forceLogout", errPayload);
+			throw new RefreshTokenError(errPayload.message);
 		}
 
-		const data = await response.json();
+		const updateAppState = {
+			...appState,
+			accessToken: data.authorization.accessToken,
+			accessTokenExpiration: data.authorization.accessTokenExpiration,
+			refreshToken: data.authorization.refreshToken,
+			isLoggedOn: true,
+		};
+		stateUpdateService.setState(updateAppState);
 
-		if (data?.code === 403) {
-			data.forced = true;
-			dispatchCustomEvent("forceLogout", data);
-		}
-
-		let accessToken = null;
-		if (data?.success) {
-			accessToken = data.authorization.accessToken;
-			let updateAppState = appState;
-			updateAppState.accessToken = data.authorization.accessToken;
-			updateAppState.accessTokenExpiration = data.authorization.accessTokenExpiration;
-			updateAppState.refreshToken = data.authorization.refreshToken;
-			updateAppState.isLoggedOn = true;
-			stateUpdateService.setState(updateAppState);
-		} else {
-			accessToken = data;
-		}
-		return accessToken;
+		return data.authorization.accessToken;
 	} catch (error) {
 		console.error(error);
-		throw new RefreshTokenError(`Error posting data: ${error}`);
+		if (error instanceof RefreshTokenError) {
+			throw error;
+		}
+		throw new RefreshTokenError(`Error posting data: ${error.message || error}`);
 	} finally {
 		refreshTokenPromise = null;
 	}

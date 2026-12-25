@@ -72,6 +72,7 @@ const resendVerifyCode = async () => {
 		};
 
 		let headerObj = new Headers();
+		headerObj.append("Authorization", `Bearer ${props.appState.accessToken}`);
 		headerObj.append("Content-Type", "application/json; charset=utf-8");
 		let requestUrl = new URL("/api/mail/verify", baseUrl);
 
