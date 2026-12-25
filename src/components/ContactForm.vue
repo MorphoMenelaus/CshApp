@@ -25,6 +25,7 @@ const forceLogout = inject("forceLogout");
 const registerUser = inject("registerUser");
 const siteKey = inject("reCaptchaSiteKey");
 const maxlength = 1024;
+const isRateLimited = ref(false);
 
 const token = ref("");
 const messageSent = ref(false);
@@ -46,7 +47,12 @@ const registerField = (fieldId, validateFn) => {
 };
 
 const unregisterField = (fieldId) => {
-	fieldsToValidate.delete(fieldId);
+	for (const entry of fieldsToValidate) {
+		if (entry.fieldId === fieldId) {
+			fieldsToValidate.delete(entry);
+			break;
+		}
+	}
 	delete formErrors[fieldId];
 };
 
@@ -61,31 +67,56 @@ const sendEmail = async () => {
 	showHideLoader(true);
 
 	try {
-		let body = formData;
-		body.token = token.value;
+		const body = { ...formData, token: token.value };
 
-		let headerObj = new Headers();
+		const headerObj = new Headers();
 		headerObj.append("Content-Type", "application/json; charset=utf-8");
-		let requestUrl = new URL("/api/mail", baseUrl);
+		const requestUrl = new URL("/api/mail", baseUrl);
 
-		let request = new Request(requestUrl.toString(), {
+		const response = await fetch(requestUrl.toString(), {
 			method: "POST",
 			headers: headerObj,
 			body: JSON.stringify(body),
 		});
 
-		let response = await fetch(request);
 		const data = await response.json();
 
-		if (data?.code === 403) {
-			this.updateStatus(data);
-			data.forced = true;
-			this.forceLogout(data);
+		if (!response.ok) {
+			serverStatus.code = response.status;
+			serverStatus.success = false;
+
+			if (response.status === 429) {
+				// Use the server's exact rate-limit guidance ("Please try again in 15 minutes.")
+				serverStatus.message = data.message || "Too many requests. Please wait a few minutes and try again.";
+				isRateLimited.value = true;
+				return;
+			}
+
+			if (Array.isArray(data.errors) && data.errors.length > 0) {
+				Object.keys(formErrors).forEach((key) => delete formErrors[key]);
+
+				data.errors.forEach((err) => {
+					if (err.path && !formErrors[err.path]) {
+						formErrors[err.path] = err.msg;
+					}
+				});
+
+				serverStatus.message = "Please fix the highlighted errors and try again.";
+				return;
+			}
+
+			if (data?.code === 403) {
+				data.forced = true;
+				forceLogout(data);
+			}
+
+			serverStatus.message = data.message || "Unable to send message.";
+			return;
 		}
 
-		serverStatus.code = data?.code;
-		serverStatus.message = data?.message;
-		serverStatus.success = data?.success;
+		serverStatus.code = data?.code ?? response.status;
+		serverStatus.message = data?.message || "Message sent.";
+		serverStatus.success = Boolean(data?.success);
 
 		if (data.success) {
 			sendAnalyticsEvent("contact_form_send", "contact_modal");
@@ -93,7 +124,7 @@ const sendEmail = async () => {
 		}
 	} catch (error) {
 		console.error("Error posting data:", error.message);
-		serverStatus.code = 400;
+		serverStatus.code = 500;
 		serverStatus.message = `Error posting data: ${error.message}`;
 		serverStatus.success = false;
 	} finally {
