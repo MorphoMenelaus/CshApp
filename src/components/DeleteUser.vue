@@ -1,5 +1,5 @@
 <script setup>
-import { inject, onBeforeMount, onBeforeUnmount } from "vue";
+import { ref, inject, onBeforeMount, onBeforeUnmount, reactive } from "vue";
 import { addUserLog, tokenInterceptFetch } from "@/dependencies/csh-libs.js";
 import { useWindowEvent } from "@/composables/useCommonEvents.js";
 import { appNotify } from "@/dependencies/models.js";
@@ -14,42 +14,65 @@ const showHideLoader = inject("showHideLoader");
 const cancelDeleteUser = inject("cancelDeleteUser");
 const closeChangePassword = inject("closeChangePassword");
 const forceLogout = inject("forceLogout");
-// const serverStatus = Object.assign({}, appNotify);
+const password = ref(null);
+const errState = ref(false);
+const responseStatus = reactive(Object.assign({}, appNotify));
 
 const deleteUser = async () => {
-	let confirmDelete = confirm(`Are you sure you want to DELETE, ${props.appState.user.userName}`);
-	if (!confirmDelete) return false;
+	errState.value = false;
+
+	if (!password.value) {
+		errState.value = true;
+		responseStatus.message = "Password is required to delete an account";
+		responseStatus.success = false;
+		updateStatus(responseStatus);
+		return;
+	}
 
 	showHideLoader(true);
+
+	const body = {
+		password: password.value,
+	};
 
 	let headerObj = new Headers();
 	headerObj.append("Authorization", `Bearer ${props.appState.accessToken}`);
 	headerObj.append("Content-Type", "application/json; charset=utf-8");
-	let requestUrl = new URL(`/api/users/${props.appState.user.userId}`, baseUrl);
+	let requestUrl = new URL("/api/users/delete", baseUrl);
 
 	let request = new Request(requestUrl.toString(), {
-		method: "DELETE",
+		method: "POST",
 		headers: headerObj,
+		body: JSON.stringify(body),
 	});
 
 	try {
 		const response = await tokenInterceptFetch(request);
 		const data = await response.json();
 
+		responseStatus.code = data?.code;
+		responseStatus.success = data?.success;
+		responseStatus.message = data?.success ? "Your account has been deleted." : data?.message;
+
+		if (!data?.success) {
+			errState.value = true;
+			updateStatus(responseStatus);
+			return;
+		}
+
 		if (data.success) {
-			let serverStatus = data;
-			serverStatus.message = data?.success ? "Your account has been deleted." : data?.message;
-			serverStatus.forced = true;
-			forceLogout(serverStatus);
+			responseStatus.forced = true;
+			forceLogout(responseStatus);
 			addUserLog(props.appState, "User Deleted Account");
+			errState.value = false;
 		}
 	} catch (error) {
 		console.error("Error posting data:", error);
-		let serverStatus = Object.assign({}, appNotify);
-		serverStatus.code = 400;
-		serverStatus.message = `Error deleting user: ${error}`;
-		serverStatus.success = true;
-		updateStatus(serverStatus);
+		responseStatus.code = 400;
+		responseStatus.message = `Error deleting user: ${error}`;
+		responseStatus.success = true;
+		errState.value = true;
+		updateStatus(responseStatus);
 	} finally {
 		showHideLoader(false);
 	}
@@ -65,10 +88,24 @@ useWindowEvent("keydown", (e) => {
 			<h2>Delete Your Account?</h2>
 			<p>WARNING!</p>
 			<p>This action cannot be undone.</p>
-			<div class="button-container">
-				<button class="btn delete" @click="deleteUser()">Delete</button>
-				<button class="btn" @click="cancelDeleteUser()">Cancel</button>
-			</div>
+			<form @submit.prevent="deleteUser" method="delete">
+				<div class="input-group" :class="{ error: errState }">
+					<label>Password Required to Delete</label><small v-if="errState">{{ responseStatus.message }}</small>
+					<input
+						v-model="password"
+						id="password"
+						label="Password"
+						autocomplete="current-password"
+						type="password"
+						placeholder="Password required"
+						title="Password required"
+					/>
+				</div>
+				<div class="button-container">
+					<button class="btn delete" @click="deleteUser()">Delete</button>
+					<button class="btn" @click="cancelDeleteUser()">Cancel</button>
+				</div>
+			</form>
 		</div>
 	</div>
 </template>
@@ -90,7 +127,7 @@ h2 {
 	background-color: rgb(50 55 63 / 80%);
 	-webkit-backdrop-filter: blur(10px);
 	backdrop-filter: blur(10px);
-	z-index: 999999;
+	z-index: 4000;
 }
 
 .wrapper {
@@ -108,6 +145,25 @@ h2 {
 		inset 6px 6px 20px 1px rgb(0 0 0 / 30%);
 }
 
+.input-group {
+	display: flex;
+	flex-direction: column;
+	margin-top: 1em;
+	margin-bottom: 15px;
+	padding: 0.5em 1em;
+	background-color: #371a47;
+	border-radius: 8px;
+}
+
+input#password {
+	margin-top: 0.5em;
+}
+
+.button-container {
+	display: flex;
+	justify-content: center;
+}
+
 .button-container .btn {
 	margin: 15px 15px 0;
 }
@@ -115,6 +171,16 @@ h2 {
 .btn.delete {
 	background-color: #000;
 	color: #f00;
+	font-size: 1em;
 	font-weight: bold;
+}
+
+.error {
+	border: 2px #ff0 solid;
+}
+
+.error small {
+	text-align: center;
+	color: #ff0;
 }
 </style>

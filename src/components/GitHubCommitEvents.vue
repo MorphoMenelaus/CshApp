@@ -105,7 +105,7 @@ onBeforeMount(() => {
 <style scoped>
 h2 {
 	position: relative;
-	margin: 0.25em auto;
+	/* margin: 0.25em auto; */
 	border-radius: 8px;
 	user-select: none;
 	font-weight: bold;
@@ -127,6 +127,7 @@ h2 {
 }
 
 .slider {
+	margin-top: 0.65em;
 	margin-bottom: 1em;
 }
 

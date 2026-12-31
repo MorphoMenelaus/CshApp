@@ -486,6 +486,10 @@ button.btn {
 	padding: 15px;
 }
 
+button.btn {
+	font-size: 1em;
+}
+
 #change-btn {
 	display: flex;
 	align-items: center;
