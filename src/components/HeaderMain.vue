@@ -125,7 +125,7 @@ h1 {
 	overflow: hidden auto;
 	padding-right: 5px;
 	padding-top: 5px;
-	z-index: 100200;
+	z-index: 500200;
 }
 
 #notifications.mobile {
